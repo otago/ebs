@@ -73,6 +73,8 @@ class EBSResponse
             foreach (get_object_vars($array) as $key => $obj) {
                 if ($key == '__Type') {
                     $do->setField('Title', $obj);
+                    //in certain circumstances title doesn't get set, as its a special field, and calling it back will return '#0' or simular
+                    $do->setField('ebs__type', $obj);
                 } elseif (is_array($obj) || is_object($obj)) {
                     $do->setField($key, $this->parseobject($obj));
                 } else {
